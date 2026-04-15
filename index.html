@@ -1,0 +1,59 @@
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1>IS-LM-FE and Philips Curve</h1>
+      <p>
+         This is an acitvity that helps you visualize the relationship among the actual aggregate output (Y), potential output (Ȳ), natural unemployment rate (ū), actual unemployment rate (u) and Philips Curve.
+      </p>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="control-group">
+      <span class="group-label">Manual shocks</span>
+      <button class="shock-btn demand-neg" data-shock="demandNeg">Negative demand shock</button>
+      <button class="shock-btn demand-pos" data-shock="demandPos">Positive demand shock</button>
+    </div>
+
+    <div class="control-group">
+      <span class="group-label">Random run</span>
+      <button id="randomShockBtn">One random demand shock</button>
+      <button id="autoRunBtn">Auto run</button>
+      <button id="stopBtn">Stop</button>
+      <button id="clearDotsBtn">Clear dots</button>
+      <button id="estimateBtn">Done and estimate Phillips curve</button>
+    </div>
+
+    <div class="control-group">
+      <label>
+        Animation speed
+        <input id="speedSlider" type="range" min="0.4" max="1.8" step="0.05" value="1.0">
+        <span id="speedValue">1.00</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="dashboard">
+    <div class="panel left-panel">
+      <div class="panel-title">IS-LM-FE</div>
+      <svg id="islmSvg" viewBox="0 0 760 470"></svg>
+      <svg id="stateSvg" viewBox="0 0 760 120"></svg>
+    </div>
+
+    <div class="panel right-panel">
+      <div class="panel-title">Phillips Dots</div>
+      <svg id="phillipsSvg" viewBox="0 0 560 470"></svg>
+
+      <div class="legend">
+        <span><i class="dot demand-neg"></i> Negative demand shock</span>
+        <span><i class="dot demand-pos"></i> Positive demand shock</span>
+        <span><i class="line-swatch"></i> Estimated line</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="statusbar">
+    <div id="shockLabel">Ready.</div>
+    <div id="valueLabel">Baseline: Y = Ȳ, u = ū, π = π₀</div>
+  </section>
+</div>
